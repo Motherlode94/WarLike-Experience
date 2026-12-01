@@ -2,14 +2,14 @@
 import {defaultController} from '../js/core/gameplay-components.js';
 import {defaultCameraRig} from '../js/core/play-camera.js';
 import {defaultSceneCamera} from '../js/core/scene-camera-3d.js';
-import {createGameInputProfile} from '../js/core/input-actions.js';
+import {defaultInputActions,gameInputProfiles} from '../js/core/input-actions.js';
 import {state} from '../js/core/state.js';
 
 export function setupPlayer(world){
  const player=world.entities.find(o=>o.id===world.playerId);
  if(!player)throw Error('Personnage Experience absent.');
  player.name='Voyageur';player.controller3d={...defaultController(),...player.controller3d};
- player.inputActions={...createGameInputProfile('sandbox','azerty'),enabled:true,replaceDefaults:false};
+ player.inputActions={...defaultInputActions(),...gameInputProfiles.azerty,enabled:true,replaceDefaults:false};
  player.cameraRig={...defaultCameraRig(),...player.cameraRig,mode:'thirdPerson'};
  player.experiencePlayer=true;
  const id=Math.max(...world.entities.map(o=>o.id))+1;
