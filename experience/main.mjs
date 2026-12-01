@@ -5,6 +5,7 @@ import {prepareGameDefinition} from '../js/core/game-build.js';
 import {startPlayer} from '../js/runtime/bootstrap.js';
 import {setupPlayer,bindPlayerView} from './player.mjs';
 import {installHud} from './hud.mjs';
+import {installConstruction} from './construction.mjs';
 const notice=document.getElementById('playerNotice');
 try{
  const world=showcaseValley3d(1,{x:0,y:0});
@@ -14,5 +15,6 @@ try{
  startPlayer(data);
  bindPlayerView();
  installHud();
+ installConstruction();
  notice.hidden=true;
 }catch(error){notice.hidden=false;notice.textContent='Experience : '+error.message;console.error(error);}
