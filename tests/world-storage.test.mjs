@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {saveWorld,readWorld,listWorlds,validateWorld} from '../experience/world-storage.mjs';
+const memory=()=>{const map=new Map();return {get length(){return map.size},key:i=>[...map.keys()][i],getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}};
+const fixture={version:1,id:'vallee',name:'Vallée',objects:[{kind:'wall',x:0,z:32,elevation:0,rotation:90}],player:{x:1,z:2,elevation:0,rotation:0}};
+test('round trip preserves authored construction and player position',()=>{const store=memory();saveWorld(store,fixture);assert.deepEqual(readWorld(store,'vallee'),fixture);assert.deepEqual(listWorlds(store),[{id:'vallee',name:'Vallée'}]);});
+test('rejects invalid object kind, nonfinite position, oversize world and invalid key',()=>{assert.throws(()=>validateWorld({...fixture,objects:[{...fixture.objects[0],kind:'unknown'}]},'vallee'));assert.throws(()=>validateWorld({...fixture,player:{...fixture.player,x:Infinity}},'vallee'));assert.throws(()=>validateWorld({...fixture,objects:Array(257).fill(fixture.objects[0])},'vallee'));assert.throws(()=>validateWorld(fixture,'../bad'));});
