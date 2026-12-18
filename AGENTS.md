@@ -10,6 +10,7 @@ Une expérience 3D jouable construite sur le moteur d'exécution de WarLike Engi
 npm test
 npm run build && npm start      # puis, dans un autre terminal :
 node tests/browser-play.mjs
+node tests/browser-save.mjs
 ```
 
 ## Interdit ici
@@ -18,7 +19,8 @@ node tests/browser-play.mjs
 - Importer l'éditeur du moteur (`editor.js`) : seul le moteur d'exécution est utilisé, le test le vérifie.
 - Copier le moteur ou ses ressources dans ce dépôt, ou committer `dist/`.
 - Suivre une branche du moteur : la révision reste un commit complet épinglé dans `tools/build.mjs`, changé volontairement et vérifié en navigateur (WL-COMPAT-001).
-- Activer un bouton (Construire, Sauvegarder…) tant que l'action n'existe pas réellement (WL-HONEST-001).
+- Activer un bouton tant que l'action n'existe pas réellement (WL-HONEST-001).
+- Casser la relecture d'un monde déjà enregistré dans le navigateur (`warlike.experience.world.v1.*`) sans migration (WL-DATA-001).
 - Écrire `_headers` à la main ou y mettre `'unsafe-inline'` pour les scripts : la politique vient de `tools/policy.mjs` (WL-WEB-004). Aucun appel à un autre site (WL-LOCAL-001).
 - Ajouter la construction complète à l'intégration continue sans accord : elle télécharge plusieurs centaines de Mo (WL-CI-001).
 

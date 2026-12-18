@@ -1,15 +1,17 @@
 # WarLike Experience
 
-Une petite expérience 3D jouable dans le navigateur, construite sur le **vrai moteur d'exécution de WarLike Engine** (pas sur son éditeur). Version 0.2.0.
+Une petite expérience 3D jouable dans le navigateur, construite sur le **vrai moteur d'exécution de WarLike Engine** (pas sur son éditeur). Version 0.3.0.
 
 ## Ce qui existe aujourd'hui
 
 - Une vallée de démonstration (`showcaseValley3d` du moteur) où l'on incarne le **Voyageur**.
 - Déplacement ZQSD, course (Maj), saut (Espace), vue à la troisième ou à la première personne (V).
-- Un menu circulaire (B) : **Vue** et **Retour** fonctionnent. **Construire** et **Sauvegarder** sont affichés mais désactivés : ils ne sont pas encore branchés.
+- Un menu circulaire (B) : **Vue**, **Construire**, **Sauvegarder** et **Retour**.
+- **Construire** : un inventaire pour poser un objet devant le Voyageur, le tourner de 90° ou retirer le dernier.
+- **Sauvegarder** : les objets posés et la place du Voyageur sont enregistrés dans le navigateur, par monde ; on peut créer plusieurs mondes et en recharger un. L'écran d'accueil propose alors **Continuer la sauvegarde**.
 - Une barre de santé reliée à l'acteur du moteur.
 
-Le dépôt ne contient que la couche Experience (`experience/`, une centaine de lignes). Le moteur, ses ressources et la page du lecteur sont récupérés à la construction, à une révision épinglée de `WarLike-Engine`.
+Le dépôt ne contient que la couche Experience (`experience/`). Le moteur, ses ressources et la page du lecteur sont récupérés à la construction, à une révision épinglée de `WarLike-Engine`.
 
 ## Construire et lancer
 
@@ -25,6 +27,7 @@ npm start        # sert dist/ sur http://127.0.0.1:4173 avec la politique de sé
 ```sh
 npm test                       # contrat avec le moteur et politique de sécurité
 node tests/browser-play.mjs    # après build + start, avec Playwright : démarre, marche, change de vue
+node tests/browser-save.mjs    # construit un objet, sauvegarde, recharge la page, vérifie le retour
 ```
 
 L'intégration continue lance `npm test`. Elle ne construit pas le site : la récupération du moteur est trop lourde pour chaque pull request.
