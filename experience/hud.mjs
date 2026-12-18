@@ -9,7 +9,7 @@ export function installHud(){
  #experience-hud [hidden]{display:none!important}
  .xp-brand{position:absolute;top:24px;left:24px;font-weight:800;letter-spacing:.18em;text-shadow:0 2px 6px #000}
  .xp-actions{position:absolute;right:24px;bottom:24px;display:flex;gap:8px;align-items:center}
- .xp-hints{position:absolute;left:24px;bottom:24px;text-shadow:0 2px 6px #000;line-height:1.6}
+ .xp-hints{position:absolute;left:24px;bottom:56px;text-shadow:0 2px 6px #000;line-height:1.6}
  .xp-health{width:128px;height:5px;margin-bottom:8px;accent-color:#e4e6ed}
  .xp-wheel{position:absolute;top:50%;left:50%;width:280px;height:280px;transform:translate(-50%,-50%);border-radius:50%;background:#101820e8;border:1px solid #ffffff38;pointer-events:auto;display:grid;place-items:center}
  .xp-wheel button{position:absolute;transform:translate(-50%,-50%);min-width:85px}

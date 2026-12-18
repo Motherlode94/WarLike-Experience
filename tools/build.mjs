@@ -2,6 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync,readFileSync,writeFileSync,mkdirSync,cpSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,dirname,resolve} from 'node:path';
+import {headersFile} from './policy.mjs';
 const pin='334990388e363a6cb607592758634149d8cf2e0f';
 const temp=mkdtempSync(join(tmpdir(),'warlike-engine-')),out=resolve('dist');
 try{
@@ -15,6 +16,7 @@ try{
  const page=readFileSync(join(temp,'play.html'),'utf8').replace('<title>WarLike Engine · Lecteur</title>','<title>WarLike Experience</title>').replace('./js/play-scene.js','./experience/main.mjs');
  if(!page.includes('./experience/main.mjs'))throw Error('Engine player template changed');
  writeFileSync(join(out,'index.html'),page);
+ writeFileSync(join(out,'_headers'),headersFile(page));
  cpSync('experience',join(out,'experience'),{recursive:true});
  writeFileSync(join(out,'engine-version.json'),JSON.stringify({commit:pin}));
 }finally{rmSync(temp,{recursive:true,force:true});}
